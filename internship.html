@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Internship, Iria Auladell</title>
+<meta name="description" content="Internship: surgical scheduling with constraint programming.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230c6b5c'/><path d='M8 10h16M8 16h16M8 22h10' stroke='white' stroke-width='3'/></svg>">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Iria Auladell</a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="thesis.html">Thesis</a><a href="internship.html" aria-current=page>Internship</a><a href="about.html">About</a><a href="cv.html">CV</a></nav><button id="theme" type="button">Dark mode</button></div></header>
+<main id="main" class="wrap">
+
+<section><h1>Which operation, in which theatre, at what time?</h1><p class="lead">My internship in the Logic and Artificial Intelligence research group of the University of Girona, supervised by Francesc Castro.</p>
+<div class="btns"><a class="btn main" href="https://github.com/iauladell/surgical-scheduling-minizinc">See the code</a><a class="btn" href="https://github.com/iauladell/surgical-scheduling-minizinc/blob/main/internship_report_ca.pdf">Read the report (PDF, Catalan)</a></div></section>
+<section class="two"><div><h2>The problem</h2><p>A theatre can only have one operation at a time, and it must be cleaned after each one. There have to be enough surgeons, anaesthetists and nurses. The equipment is limited, some theatres must stay free for emergencies, and each patient has a priority and a deadline.</p></div><div><h2>A new way of thinking</h2><p>I had never used constraint programming. In MiniZinc you do not write how to find the solution. You describe what a good solution is, and a solver looks for it.</p><p>My first exercise was the puzzle of the bridge and the torch.</p></div></section>
+<section><h2>How the model got better</h2><div class="scroll"><table><thead><tr><th>Before</th><th>After</th><th>Why</th></tr></thead><tbody>
+<tr><td>A matrix of zeros and ones</td><td>Two numbers for each operation: theatre and start</td><td>Impossible situations cannot even be written.</td></tr>
+<tr><td>One condition for each pair of operations</td><td>Rectangles that cannot touch (<code>diffn</code>)</td><td>The solver understands the whole problem at once.</td></tr>
+<tr><td>Four objectives in one sum, with weights</td><td>Four stages, one after the other</td><td>The weights had to be so big that they could overflow without any warning.</td></tr></tbody></table></div></section>
+<section><h2>Three solvers, four sizes</h2><p>Total time of the four stages. In bold, the solver demonstrated that its solution is the best possible.</p><div class="scroll"><table><thead><tr><th>Operations</th><th>Gecode</th><th>Chuffed</th><th>CP-SAT</th></tr></thead><tbody>
+<tr><td>10</td><td><strong>19.7 s</strong></td><td><strong>4.7 s</strong></td><td><strong>12.0 s</strong></td></tr>
+<tr><td>14</td><td>185.7 s</td><td><strong>17.5 s</strong></td><td><strong>13.2 s</strong></td></tr>
+<tr><td>16</td><td>452.8 s</td><td><strong>68.2 s</strong></td><td><strong>131.2 s</strong></td></tr>
+<tr><td>20</td><td>542.9 s</td><td>Not finished</td><td>Not finished</td></tr></tbody></table></div></section>
+<section class="two"><div><h2>Where I was wrong</h2><p>I almost wrote that Gecode was bad for this problem, and that Chuffed was better than CP-SAT. Both times the mistake was in my configuration, and not in the solver.</p><p>I also compared times from two versions of the model. Then I repeated everything with one single file.</p></div><div><h2>What stays with me</h2><p>To draw conclusions too fast is the easiest mistake, and the most important one to avoid. A result that looks reasonable can still be wrong, and the only way to know is to test it again.</p></div></section>
+</main>
+<footer><div class="wrap">Iria Auladell, Sant Cugat del Vallès (Barcelona). <a href="https://github.com/iauladell">GitHub</a></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

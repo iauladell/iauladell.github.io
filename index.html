@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iria Auladell, biomedical engineer</title>
+<meta name="description" content="Biomedical engineer working with databases, health data and software.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230c6b5c'/><path d='M8 10h16M8 16h16M8 22h10' stroke='white' stroke-width='3'/></svg>">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Iria Auladell</a><nav aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="projects.html">Projects</a><a href="thesis.html">Thesis</a><a href="internship.html">Internship</a><a href="about.html">About</a><a href="cv.html">CV</a></nav><button id="theme" type="button">Dark mode</button></div></header>
+<main id="main" class="wrap">
+
+<div class="hero"><div>
+<h1>I build databases that help people in hospitals.</h1>
+<p class="lead">I'm Iria, a biomedical engineer from the University of Girona. What I like most is the data: how it is stored, how it moves, and how much time it can save when it is well designed.</p>
+<p>I'm looking for a master's in data engineering, databases or health informatics, starting in 2027.</p>
+<div class="btns"><a class="btn main" href="projects.html">See my projects</a><a class="btn" href="thesis.html">Read about my thesis</a><a class="btn" href="https://github.com/iauladell">GitHub</a></div>
+</div>
+<div class="tb"><img class="pic" src="img/iria.jpg" alt="Portrait of Iria Auladell" width="267" height="267"><div class="hd">iria</div><dl>
+<div><dt>degree</dt><dd>BSc Biomedical Engineering</dd></div><div><dt>average</dt><dd>8.75 / 10</dd></div><div><dt>honours</dt><dd>15 distinctions</dd></div><div><dt>thesis</dt><dd>9.81 / 10</dd></div><div><dt>languages</dt><dd>Catalan, Spanish, English</dd></div></dl></div>
+</div>
+<section><h2>How it all connects</h2>
+<p>After so many diagrams, I can only explain myself with one more. Move over a project to see what it is made of.</p>
+<div class="schema"><svg aria-hidden="true"></svg>
+<div class="col">
+<a class="node" href="thesis.html" data-to="db hos sw"><b>PROA web application</b><span>My thesis, with the Hospital de Figueres</span></a>
+<a class="node" href="projects.html#race" data-to="db sw"><b>Race database</b><span>PHP and Oracle</span></a>
+<a class="node" href="projects.html#hl7" data-to="hos sw"><b>HL7 to PACS</b><span>From admission to image</span></a>
+<a class="node" href="internship.html" data-to="hos alg"><b>Surgical scheduling</b><span>Constraint programming</span></a></div>
+<div class="col">
+<div class="node skill" id="db"><b>Databases</b><span>Relational design, SQL, MySQL, Oracle</span></div>
+<div class="node skill" id="hos"><b>Hospital systems</b><span>HL7, DICOM, clinical workflows</span></div>
+<div class="node skill" id="sw"><b>Software</b><span>PHP, Java, Python, C++</span></div>
+<div class="node skill" id="alg"><b>Algorithms and AI</b><span>Optimisation, machine learning</span></div></div>
+<div class="col">
+<a class="node" href="projects.html#infektopia" data-to="sw alg"><b>InfekTòpia</b><span>Epidemic simulator in Java</span></a>
+<a class="node" href="projects.html#ml" data-to="alg hos"><b>Medical imaging and ML</b><span>Five notebooks</span></a>
+<a class="node" href="projects.html#ecg" data-to="sw"><b>Wearable ECG</b><span>From the board to the plot</span></a>
+<a class="node" href="projects.html#robot" data-to="sw alg"><b>Camera robot</b><span>Laparoscopic surgery</span></a></div>
+</div></section>
+<section class="feat"><div><h2>Start with my thesis</h2>
+<p>The antibiotics team of the Hospital de Figueres checked two files by hand every day. I designed a database and a web application that puts everything in one place, and checks if the recommendations of the team are followed.</p>
+<p>Three months of meetings, 11 versions of the data model and 27 issues found and solved.</p>
+<div class="btns"><a class="btn main" href="thesis.html">Read the story</a><a class="btn" href="https://github.com/iauladell/tfg-proa-hospital-figueres">See the code</a></div></div>
+<a href="thesis.html"><img class="shot" src="img/patient_list.png" alt="Patient list of the PROA application, with invented data" width="1320" height="860"></a></section>
+</main>
+<footer><div class="wrap">Iria Auladell, Sant Cugat del Vallès (Barcelona). <a href="https://github.com/iauladell">GitHub</a></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

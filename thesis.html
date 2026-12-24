@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROA web application, Iria Auladell</title>
+<meta name="description" content="Bachelor thesis: a database and web application for antimicrobial stewardship.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230c6b5c'/><path d='M8 10h16M8 16h16M8 22h10' stroke='white' stroke-width='3'/></svg>">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Iria Auladell</a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="thesis.html" aria-current=page>Thesis</a><a href="internship.html">Internship</a><a href="about.html">About</a><a href="cv.html">CV</a></nav><button id="theme" type="button">Dark mode</button></div></header>
+<main id="main" class="wrap">
+
+<section><h1>The antibiotics team had two files and no memory</h1><p class="lead">My bachelor's thesis, with the Hospital de Figueres. Grade: 9.81/10.</p>
+<div class="btns"><a class="btn main" href="https://github.com/iauladell/tfg-proa-hospital-figueres">See the code</a><a class="btn" href="https://github.com/iauladell/tfg-proa-hospital-figueres/blob/main/docs/thesis.pdf">Read the thesis (PDF, English)</a></div></section>
+<section class="two"><div><h2>The problem</h2><p>In every hospital there is a team, called PROA, that checks if each patient has the right antibiotic, dose and duration. In Figueres they received one file from Pharmacy and another one from Microbiology, and they crossed them by hand.</p><p>When they recommended a change, they wrote it in another form. And then, to know if somebody had followed it, they had to look for the patient again.</p></div>
+<div><h2>What I did first</h2><p>Not programming. I spent about three months in meetings with the head of the team, the IT manager and the clinical staff, trying to understand how they really worked.</p><p>Only then I started to design the database.</p></div></section>
+<section><h2>The data model</h2><p>I drew the first version by hand, and there were 11 before the final one. The second still had one diagram for each screen. The last one describes what happened, to whom, from when and until when.</p>
+<div class="two"><figure><img class="shot" src="img/schema_v03.png" alt="Third version of the database schema" loading="lazy"><figcaption>Version 3, 4 January 2026</figcaption></figure><figure><img class="shot" src="img/schema_final.png" alt="Final version of the database schema with eight tables" loading="lazy"><figcaption>Final version, July 2026</figcaption></figure></div>
+<div class="scroll"><table><thead><tr><th>Decision</th><th>Why</th></tr></thead><tbody>
+<tr><td>Nothing is deleted, only closed</td><td>If there is an outbreak, the team can see who was in which room, months later.</td></tr>
+<tr><td>Several antibiotics at the same time</td><td>It is normal in a real patient. I found it in the first proof of concept, and the design had to change.</td></tr>
+<tr><td>No foreign key between Pharmacy and Microbiology</td><td>A result can arrive before the patient appears in the other file.</td></tr>
+<tr><td>Closing in cascade</td><td>When a patient leaves the file, the episode, the room and the treatments end together.</td></tr></tbody></table></div></section>
+<section><h2>What the application does</h2><p>It reads the files, separates the free text of each drug into name, dose, units and route, and shows everything about a patient on one screen. The team writes the recommendation there. When the next file arrives, the application compares it with the new treatment and decides if it was followed.</p>
+<div class="two"><figure><img class="shot" src="img/patient_detail.png" alt="Detail of an invented patient with treatment and microbiology" loading="lazy"><figcaption>One patient, Pharmacy and Microbiology together</figcaption></figure><figure><img class="shot" src="img/indicators.png" alt="Indicators panel" loading="lazy"><figcaption>Indicators that the team had to calculate by hand</figcaption></figure></div><p class="mut">All the data in these images is invented.</p></section>
+<section class="two"><div><h2>Testing</h2><p>I did 8 main rounds of tests and found 27 issues. Each one is written in the thesis with its diagnosis, its solution and the test that confirms it.</p><p>It is a working prototype. It is not in use in the hospital, and it is not connected to its systems yet.</p></div><div><h2>What stays with me</h2><p>The hard part of clinical software is not the code. It is understanding how people really work, and modelling the data so that nothing is lost when reality is messy.</p><p>This is the kind of problem that I want to keep studying.</p></div></section>
+</main>
+<footer><div class="wrap">Iria Auladell, Sant Cugat del Vallès (Barcelona). <a href="https://github.com/iauladell">GitHub</a></div></footer>
+<script src="site.js"></script>
+</body>
+</html>
